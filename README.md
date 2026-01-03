@@ -106,10 +106,150 @@ sandbox/
 └── temp/
 ```
 
-Sandbox is for work that is **expected to be deleted**.
+### `sandbox/`
 
-Rule of thumb:
-> If deleting it tomorrow wouldn’t hurt, it belongs here.
+**Definition**  
+Work that is **intentionally short-lived** and has **no long-term commitment**.
+
+> If deleting it causes no regret → it belongs in `sandbox/`.
+
+---
+
+### `sandbox/spikes/`
+
+#### What goes here
+
+**Exploratory code to answer a question.**
+
+-   “Can this work?”
+    
+-   “How does X behave?”
+    
+-   “Is this approach viable?”
+    
+
+#### Characteristics
+
+-   Narrow scope
+    
+-   Often ugly or incomplete
+    
+-   May be thrown away or rewritten properly later
+    
+
+#### Examples
+
+-   Testing a new Spring scheduling approach
+    
+-   Trying a Redis Lua script
+    
+-   Exploring JobRunr vs Quartz behavior
+    
+-   Verifying OAuth edge cases
+    
+
+#### Promotion rule
+
+-   If it becomes valuable knowledge → rewrite & move to `research/`
+    
+-   If it becomes real → rewrite & move to `products/` or `tools/`
+    
+
+---
+
+### `sandbox/benchmarks/`
+
+#### What goes here
+
+**Performance or comparison experiments.**
+
+-   Measuring speed, memory, throughput
+    
+-   Comparing libraries or algorithms
+    
+-   Load tests, stress tests, microbenchmarks
+    
+
+#### Characteristics
+
+-   Data-driven
+    
+-   Often synthetic inputs
+    
+-   Results matter more than code quality
+    
+
+#### Examples
+
+-   JMH benchmarks for serialization
+    
+-   Kafka vs RabbitMQ throughput test
+    
+-   Redis vs Postgres latency comparison
+    
+-   JVM GC experiments
+    
+
+#### Promotion rule
+
+-   If results are reusable or referenced → move to `research/`
+    
+-   If benchmark becomes a maintained suite → move to `tools/`
+    
+
+---
+
+### `sandbox/temp/`
+
+#### What goes here
+
+**Pure throwaway work.**
+
+-   Scratch code
+    
+-   One-off scripts
+    
+-   Debug reproductions
+    
+
+#### Characteristics
+
+-   No documentation
+    
+-   No intention to maintain
+    
+-   Created to unblock yourself quickly
+    
+
+#### Examples
+
+-   Minimal repro for a bug
+    
+-   Quick SQL or curl scripts
+    
+-   “Let me just try this” code
+    
+-   Debugging a serialization issue
+    
+
+#### Cleanup rule
+
+-   Should be safe to delete at any time
+    
+-   Periodically empty this folder
+    
+
+---
+
+### Decision cheat-sheet
+
+| Question | Folder |
+| --- | --- |
+| “Am I exploring an idea?” | `spikes/` |
+| “Am I measuring or comparing?” | `benchmarks/` |
+| “Will I delete this soon?” | `temp/` |
+| “Could this become real later?” | `spikes/` |
+| “Only the result matters, not the code?” | `benchmarks/` |
 
 ---
 
